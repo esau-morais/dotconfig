@@ -27,7 +27,11 @@ function pomodoro
     end
     echo $type | lolcat
     timer {$mins}m
-    spd-say "'$type' session done"
+    if command -q spd-say
+        spd-say "'$type' session done"
+    else if command -q powershell.exe
+        powershell.exe -NoProfile -Command "Add-Type -AssemblyName System.Speech; (New-Object System.Speech.Synthesis.SpeechSynthesizer).Speak('$type session done')" &>/dev/null
+    end
 end
 
 set -U fish_greeting ""

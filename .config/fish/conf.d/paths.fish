@@ -9,6 +9,7 @@ set -gx DISABLE_AUTO_UPDATE true
 fish_add_path --path \
     $HOME/.config/lsp/lua-language-server/bin \
     $HOME/.local/share/pnpm \
+    $HOME/.local/share/pnpm/bin \
     $HOME/.bun/bin \
     $HOME/.deno/bin \
     $HOME/.local/bin \

@@ -3,8 +3,7 @@
 # Read JSON input
 input=$(cat)
 
-# Extract values from JSON (without jq)
-cwd=$(echo "$input" | sed -n 's/.*"current_dir":"\([^"]*\)".*/\1/p')
+cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
 
 # Git information (skip optional locks for performance)
 if git -C "$cwd" rev-parse --git-dir > /dev/null 2>&1; then
