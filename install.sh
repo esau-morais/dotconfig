@@ -139,9 +139,9 @@ fish -c "
 echo "==> Installing Node.js (LTS) for fish (nvm.fish)..."
 fish -c "set -U nvm_default_version lts; nvm install lts"
 
-echo "==> Linking agent skills from ~/.agents/skills-repo..."
-[ -e "$HOME/.agents/skills-repo/.git" ] || dot submodule update --init .agents/skills-repo
-bash "$HOME/.agents/link-skills.sh"
+echo "==> Linking agent skills from ~/.agents..."
+[ -e "$HOME/.agents/.git" ] || dot submodule update --init .agents
+bash "$HOME/.agents/scripts/link.sh"
 
 missing=()
 for link in "$HOME"/.claude/skills/* "$HOME"/.config/opencode/command/*; do

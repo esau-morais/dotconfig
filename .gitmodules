@@ -1,7 +1,7 @@
 [submodule ".config/nvim"]
 	path = .config/nvim
 	url = https://github.com/esau-morais/lazy.lua
-[submodule ".agents/skills-repo"]
-	path = .agents/skills-repo
+[submodule ".agents"]
+	path = .agents
 	url = https://github.com/esau-morais/skills
 	branch = main

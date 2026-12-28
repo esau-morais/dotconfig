@@ -24,23 +24,19 @@ printf '/*\n!/.config/i3/\n!/.config/i3blocks/\n!/.config/alacritty/\n!/.config/
 
 ## Skills
 
-`~/.agents/skills-repo` is a submodule of
+`~/.agents` is a submodule of
 [esau-morais/skills](https://github.com/esau-morais/skills), like `.config/nvim`.
-`~/.agents/link-skills.sh` links each skill into `~/.agents/skills` and
-`~/.claude/skills`, and `install.sh` runs it. It keeps any skill folder you
-already have there.
 
 Get the latest skills:
 
 ```shell
-git -C ~/.agents/skills-repo pull
-~/.agents/link-skills.sh
-dot commit -m "chore: update skills" .agents/skills-repo
+~/.agents/scripts/link.sh
+dot commit -m "chore: update skills" .agents
 ```
 
-`~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md` are symlinks to
-`AGENTS.md` in that repo, so run `dot submodule update --init` after a pull that
-adds it.
+The script pulls, then links each skill into `~/.claude/skills`. `install.sh` runs
+it too. `~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md` are symlinks to
+`~/.agents/AGENTS.md`.
 
 `prompt`, `pr-generator`, `qa-test-case-map` and the opencode commands in
 `~/.agents/commands` are local and not tracked.

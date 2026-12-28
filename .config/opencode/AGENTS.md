@@ -1,1 +1,1 @@
-../../.agents/skills-repo/AGENTS.md
+../../.agents/AGENTS.md
