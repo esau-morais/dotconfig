@@ -139,20 +139,9 @@ fish -c "
 echo "==> Installing Node.js (LTS) for fish (nvm.fish)..."
 fish -c "set -U nvm_default_version lts; nvm install lts"
 
-echo "==> Installing agent skills into ~/.agents/skills..."
-# ~/.claude/skills/* are tracked symlinks into ~/.agents/skills.
-# Sources: https://skills.sh
-npx -y skills add mattpocock/skills -g -a claude-code -a opencode -y \
-    -s tdd -s code-review
-npx -y skills add cursor/plugins -g -a claude-code -a opencode -y \
-    -s unslop -s no-comments
-npx -y skills add vercel-labs/agent-skills -g -a claude-code -a opencode -y \
-    -s vercel-react-best-practices -s web-design-guidelines
-
-# Upstream unslop sets `disable-model-invocation: true`, which stops the agent
-# from loading it on its own. CLAUDE.md and opencode AGENTS.md require it to.
-# Rerun this after `npx skills update`.
-sed -i '/^disable-model-invocation: true$/d' "$HOME/.agents/skills/unslop/SKILL.md"
+echo "==> Linking agent skills from ~/.agents/skills-repo..."
+[ -e "$HOME/.agents/skills-repo/.git" ] || dot submodule update --init .agents/skills-repo
+bash "$HOME/.agents/link-skills.sh"
 
 missing=()
 for link in "$HOME"/.claude/skills/* "$HOME"/.config/opencode/command/*; do
@@ -160,7 +149,7 @@ for link in "$HOME"/.claude/skills/* "$HOME"/.config/opencode/command/*; do
 done
 if [ ${#missing[@]} -gt 0 ]; then
     echo ""
-    echo "Not on skills.sh (copy them into ~/.agents from your other machine):"
+    echo "Not in the skills repo (copy them into ~/.agents from your other machine):"
     printf '  %s\n' "${missing[@]}"
 fi
 

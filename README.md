@@ -24,12 +24,23 @@ printf '/*\n!/.config/i3/\n!/.config/i3blocks/\n!/.config/alacritty/\n!/.config/
 
 ## Skills
 
-`~/.claude/skills/*` are symlinks into `~/.agents/skills`, managed by the
-[skills CLI](https://github.com/vercel-labs/skills). `install.sh` installs:
+`~/.agents/skills-repo` is a submodule of
+[esau-morais/skills](https://github.com/esau-morais/skills), like `.config/nvim`.
+`~/.agents/link-skills.sh` links each skill into `~/.agents/skills` and
+`~/.claude/skills`, and `install.sh` runs it. It keeps any skill folder you
+already have there.
 
-- `tdd`, `code-review` from `mattpocock/skills`
-- `unslop`, `no-comments` from `cursor/plugins` (pstack)
-- `vercel-react-best-practices`, `web-design-guidelines` from `vercel-labs/agent-skills`
+Get the latest skills:
+
+```shell
+git -C ~/.agents/skills-repo pull
+~/.agents/link-skills.sh
+dot commit -m "chore: update skills" .agents/skills-repo
+```
+
+`~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md` are symlinks to
+`AGENTS.md` in that repo, so run `dot submodule update --init` after a pull that
+adds it.
 
 `prompt`, `pr-generator`, `qa-test-case-map` and the opencode commands in
 `~/.agents/commands` are local and not tracked.
